@@ -1,0 +1,212 @@
+hardware:
+  type: RS41
+tx_modes:
+  post_transmit_delay_ms: 500
+  time_sync_threshold_ms: 2000
+  radio_tx_cw: false
+  radio_tx_cw_count: 1
+  radio_tx_pip: false
+  radio_tx_pip_count: 6
+  radio_tx_aprs: false
+  radio_tx_aprs_count: 1
+  radio_tx_aprs_9600: false
+  radio_tx_aprs_9600_count: 1
+  radio_tx_horus_v2: false
+  radio_tx_horus_v2_count: 1
+  radio_tx_horus_v3: true
+  radio_tx_horus_v3_count: 5
+  radio_tx_cats: false
+  radio_tx_cats_count: 1
+  radio_tx_long_tone: false
+  radio_tx_long_tone_count: 1
+  radio_tx_long_tone_duration_seconds: 10
+  radio_tx_horus_v2_continuous: false
+  radio_tx_horus_v3_continuous: false
+  radio_tx_frequency_cw: 432501000
+  radio_tx_frequency_pip: 432501000
+  radio_tx_frequency_aprs_1200: 432500000
+  radio_tx_frequency_aprs_9600: 432500000
+  radio_tx_frequency_horus_v2: 432501000
+  radio_tx_frequency_horus_v3: 432501000
+  radio_tx_frequency_cats: 434100000
+  radio_tx_frequency_long_tone: 432501000
+  radio_tx_wait_for_gps_lock: false
+fox_mode:
+  enable_fox_mode: false
+  enable_fm_cw: false
+  fm_cw_tx_delay: 500
+  fm_tone_freq: 1000
+global:
+  callsign: N0CALL
+  leds_enable: true
+  leds_disable_altitude_meters: 2000
+  allow_power_off: false
+  locator_pair_count: 6
+radio_si4032:
+  tx_power: 1
+radio_si4063:
+  tx_power: 32
+  tx_correct: true
+  tx_dfm_additional_telem: true
+  dfm17_usart_ext_port: 1
+radio_si5351:
+  tx_power: 3
+  tx_cw: true
+  tx_cw_count: 1
+  tx_pip: false
+  tx_pip_count: 6
+  tx_horus_v2: false
+  tx_horus_v2_count: 4
+  tx_horus_v3: true
+  tx_horus_v3_count: 4
+  tx_jt9: false
+  tx_jt9_count: 1
+  tx_jt65: false
+  tx_jt65_count: 1
+  tx_jt4: false
+  tx_jt4_count: 1
+  tx_wspr: false
+  tx_wspr_count: 1
+  tx_fsq: false
+  tx_fsq_count: 1
+  tx_ft8: false
+  tx_ft8_count: 1
+  frequency_cw: 3595000
+  frequency_pip: 3595000
+  frequency_horus_v2: 3608000
+  frequency_horus_v3: 3608000
+  frequency_jt9: 14085000
+  frequency_jt65: 14085000
+  frequency_jt4: 14085000
+  frequency_wspr: 14085000
+  frequency_fsq: 3608350
+  frequency_ft8: 14085000
+aprs:
+  ssid: B
+  symbol_table: /
+  symbol: O
+  comment: https://amateur.sondehub.org/
+  relays: ''
+  destination: APZ41N
+  destination_ssid: '0'
+  weather_report_enable: false
+  time_sync_seconds: 0
+  time_sync_offset_seconds: 0
+  aprs_9600_time_sync_seconds: 0
+  aprs_9600_time_sync_offset_seconds: 0
+  messages:
+    - RS41ng radiosonde firmware
+horus_common:
+  frequency_offset_si4032: 0
+  frequency_offset_si4063: 0
+horus_v2:
+  payload_id: 256
+  baud_rate_si4032: 100
+  baud_rate_si4063: 100
+  baud_rate_si5351: 50
+  preamble_length: 4
+  tone_spacing_hz_si5351: 270
+  time_sync_seconds: 0
+  time_sync_offset_seconds: 0
+horus_v3:
+  callsign_suffix: ''
+  baud_rate_si4032: 100
+  baud_rate_si4063: 100
+  baud_rate_si5351: 50
+  preamble_length: 4
+  tone_spacing_hz_si5351: 270
+  nohub: true
+  error_code: false
+  time_sync_seconds: 0
+  time_sync_offset_seconds: 0
+cats:
+  ssid: 11
+  icon: 13
+  comment: RS41ng radiosonde firmware
+  reported_tx_power_dbm: 17
+  is_balloon: true
+  time_sync_seconds: 0
+  time_sync_offset_seconds: 0
+  messages:
+    - RS41ng radiosonde firmware
+cw:
+  speed_wpm: 12
+  time_sync_seconds: 0
+  time_sync_offset_seconds: 0
+  long_tone_time_sync_seconds: 0
+  long_tone_time_sync_offset_seconds: 0
+  messages:
+    - $cs $loc6 $altm
+pip:
+  speed_wpm: 18
+  time_sync_seconds: 0
+  time_sync_offset_seconds: 0
+  messages:
+    - E
+gps:
+  leap_seconds: 18
+  require_3d_fix: false
+  power_saving_enable: false
+  nmea_output_enable: false
+  dynamic_model: 6
+  position_fixing_mode: 2
+  measurement_rate: 1000
+  position_message_rate: 1
+  time_message_rate: 1
+sensors:
+  i2c_bus_clock_speed: 100000
+  i2c_bus_timing: '0x20422727'
+  bmp280_enable: false
+  bmp280_i2c_address: '0x77'
+  bme68x_enable: false
+  bme68x_i2c_address: '0x77'
+  bme690_enable: false
+  bme690_i2c_address: '0x77'
+  gas_measurement: false
+  gas_heater_duration: 100
+  gas_heater_temp: 300
+  radsens_enable: false
+  radsens_chip_id: '0x7D'
+  radsens_i2c_address: '0x66'
+  radsens_sensitivity: 105
+  si5351_enable: false
+  pulse_counter_enable: false
+  pulse_counter_pin_mode: PULSE_COUNTER_PIN_MODE_INTERNAL_PULL_UP
+  pulse_counter_interrupt_edge: PULSE_COUNTER_INTERRUPT_EDGE_FALLING
+wspr:
+  locator_fixed_enabled: false
+  locator_fixed: AA00
+  dbm: 10
+  time_sync_seconds: 120
+  time_sync_offset_seconds: 1
+fsq:
+  submode: RADIO_DATA_MODE_FSQ_3
+  time_sync_seconds: 0
+  time_sync_offset_seconds: 0
+  messages: []
+ft8:
+  time_sync_seconds: 15
+  time_sync_offset_seconds: 1
+  messages: []
+jt9:
+  time_sync_seconds: 60
+  time_sync_offset_seconds: 1
+jt4:
+  time_sync_seconds: 60
+  time_sync_offset_seconds: 1
+jt65:
+  time_sync_seconds: 60
+  time_sync_offset_seconds: 1
+landed:
+  enable: false
+  arm_altitude_meters: 5000
+  climb_threshold_cm_s: 50
+  speed_threshold_cm_s: 50
+  stationary_seconds: 600
+  sleep_seconds: 300
+  gps_fix_timeout_seconds: 120
+  transmit_seconds: 30
+  geofence_radius_meters: 100
+  pip_enable: true
+  pip_interval_seconds: 10
+  leds_transmit_only: true
